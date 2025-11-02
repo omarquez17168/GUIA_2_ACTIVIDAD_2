@@ -1,0 +1,2078 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vivo Seguro Grupo G - Gestión de Pólizas</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.1/font/bootstrap-icons.min.css"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #4f46e5;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+        }
+
+        body {
+            background: linear-gradient(135deg, #eff6ff 0%, #e0e7ff 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .header-gradient {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        }
+
+        .card {
+            border: none;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .policy-card {
+            border: 2px solid;
+            transition: all 0.3s;
+        }
+
+        .policy-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .status-badge {
+            font-size: 0.875rem;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+        }
+
+        .nav-tabs .nav-link {
+            color: #6b7280;
+            border: none;
+            padding: 1rem 1.5rem;
+            font-weight: 500;
+        }
+
+        .nav-tabs .nav-link.active {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            background: transparent;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            border-radius: 1rem;
+        }
+
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .modal-content {
+            border: none;
+            border-radius: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-color);
+        }
+
+        .alert-custom {
+            border-left: 4px solid;
+            border-radius: 0.5rem;
+        }
+
+        .feature-card {
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-4px);
+        }
+
+        .policy-image {
+            transition: transform 0.3s ease;
+        }
+
+        .policy-image:hover {
+            transform: scale(1.1);
+        }
+
+        img {
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
+        }
+
+        .pagination {
+            margin-top: 1.5rem;
+        }
+
+        .page-link {
+            color: var(--primary-color);
+            border-color: #e5e7eb;
+        }
+
+        .page-link:hover {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .page-item.active .page-link {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .pagination-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        #paginationNavTop {
+            margin-bottom: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        #paginationNavBottom {
+            margin-top: 1.5rem;
+        }
+
+        .bg-light {
+            background-color: #f8f9fa !important;
+        }
+
+        #filterSummary {
+            padding: 0.5rem;
+            background: white;
+            border-radius: 0.375rem;
+            border: 1px solid #e5e7eb;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header-gradient text-white shadow-lg">
+        <div class="container py-4">
+            <div class="d-flex align-items-center">
+                <div class="bg-white p-2 rounded me-3">
+                    <i class="bi bi-shield-check text-primary fs-2"></i>
+                </div>
+                <div>
+                    <h1 class="h3 mb-0">Vivo Seguro Grupo G</h1>
+                    <p class="mb-0 small opacity-75">Organiza tus seguros, vive sin preocupaciones</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky-top">
+        <div class="container">
+            <ul class="nav nav-tabs border-0" id="mainTabs" role="tablist">
+                <li class="nav-item">
+                    <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#inicio">
+                        <i class="bi bi-house-door me-2"></i>Inicio
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#polizas">
+                        <i class="bi bi-file-text me-2"></i>Panel de Pólizas
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#contactos">
+                        <i class="bi bi-telephone me-2"></i>Contactos y Beneficios
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#soporte">
+                        <i class="bi bi-chat-dots me-2"></i>Soporte
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container my-4">
+        <div class="tab-content" id="mainTabContent">
+
+            <!-- INICIO TAB -->
+            <div class="tab-pane fade show active" id="inicio">
+                <div class="card mb-4 border-0 shadow-lg">
+                    <div class="card-body p-5 stat-card">
+                        <div class="row align-items-center">
+                            <div class="col-lg-8">
+                                <h2 class="display-5 fw-bold mb-3">Bienvenido a Vivo Seguro</h2>
+                                <p class="lead mb-4 opacity-90">
+                                    La plataforma que centraliza todos tus seguros en un solo lugar.
+                                    Gestiona tus pólizas, recibe alertas de vencimiento y accede a <a
+                                        href="#contactos-beneficios" data-go-contacts role="tab"
+                                        style="cursor:pointer; text-decoration:underline; color: #0f0f0f;">contactos de emergencia</a>
+                                    fácilmente.
+                                </p>
+                                <button class="btn btn-light btn-lg" onclick="showNewPolicyForm()">
+                                    <i class="bi bi-plus-circle me-2"></i>Registra tu primera póliza
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4 mb-4">
+                    <div class="col-md-4">
+                        <div class="card feature-card h-100" data-go-contacts style="cursor:pointer">
+                            <div class="card-body">
+                                <div class="icon-box bg-primary bg-opacity-10 text-primary mb-3">
+                                    <img src="https://cdn-icons-png.flaticon.com/512/1505/1505471.png" 
+                                         alt="Gestión"
+                                         style="width: 40px; height: 40px; object-fit: contain;">
+                                </div>
+                                <h5 class="card-title fw-bold">Gestión Centralizada</h5>
+                                <p class="card-text text-muted">
+                                    Todos tus seguros en un solo lugar: vehículo, hogar, vida, mascotas y SOAT.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card feature-card h-100">
+                            <div class="card-body">
+                                <div class="icon-box bg-warning bg-opacity-10 text-warning mb-3">
+                                    <img src="https://cdn-icons-png.flaticon.com/512/2965/2965879.png" 
+                                         alt="Alertas"
+                                         style="width: 40px; height: 40px; object-fit: contain;">
+                                </div>
+                                <h5 class="card-title fw-bold">Alertas Automáticas</h5>
+                                <p class="card-text text-muted">
+                                    Recibe notificaciones antes del vencimiento de tus pólizas para renovarlas a tiempo.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card feature-card h-100" data-go-contacts style="cursor:pointer;">
+                            <div class="card-body">
+                                <div class="icon-box bg-success bg-opacity-10 text-success mb-3">
+                                    <img src="https://cdn-icons-png.flaticon.com/512/3524/3524659.png" 
+                                         alt="Contactos"
+                                         style="width: 40px; height: 40px; object-fit: contain;">
+                                </div>
+                                <h5 class="card-title fw-bold">Contactos de Emergencia</h5>
+                                <p class="card-text text-muted">
+                                    Acceso rápido a líneas de emergencia y atención de todas las aseguradoras.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="card" id="homeStatsCard" style="display: none;">
+                    <div class="card-body">
+                        <h5 class="card-title mb-4">Resumen de tus Pólizas</h5>
+                        <div class="row g-3" id="homeStats"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- POLIZAS TAB -->
+            <div class="tab-pane fade" id="polizas">
+                <div id="alertsContainer"></div>
+
+                <div class="row g-4 mb-4">
+                    <div class="col-md-4">
+                        <div class="card stat-card">
+                            <div class="card-body d-flex justify-content-between align-items-center">
+                                <div>
+                                    <p class="mb-1 opacity-75">Total Pólizas</p>
+                                    <h2 class="mb-0" id="totalPolicies">0</h2>
+                                </div>
+                                <i class="bi bi-shield-check fs-1 opacity-50"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card bg-warning text-white">
+                            <div class="card-body d-flex justify-content-between align-items-center">
+                                <div>
+                                    <p class="mb-1 opacity-75">Por Vencer</p>
+                                    <h2 class="mb-0" id="expiringPolicies">0</h2>
+                                </div>
+                                <i class="bi bi-exclamation-triangle fs-1 opacity-50"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card bg-danger text-white">
+                            <div class="card-body d-flex justify-content-between align-items-center">
+                                <div>
+                                    <p class="mb-1 opacity-75">Vencidas</p>
+                                    <h2 class="mb-0" id="expiredPolicies">0</h2>
+                                </div>
+                                <i class="bi bi-calendar-x fs-1 opacity-50"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+                        <h5 class="mb-0 fw-bold">Mis Pólizas</h5>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-outline-secondary btn-sm" onclick="exportData()"
+                                title="Exportar datos">
+                                <i class="bi bi-download"></i>
+                            </button>
+                            <button class="btn btn-primary" onclick="showNewPolicyForm()">
+                                <i class="bi bi-plus-circle me-2"></i>Nueva Póliza
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <!-- Filtros -->
+                        <div class="card mb-3 bg-light border-0">
+                            <div class="card-body py-3">
+                                <div class="row g-3 align-items-end">
+                                    <div class="col-lg-3 col-md-6">
+                                        <label class="form-label small fw-semibold mb-1">
+                                            <i class="bi bi-funnel me-1"></i>Filtrar por Estado
+                                        </label>
+                                        <select class="form-select form-select-sm" id="filterStatus" onchange="applyFilters()">
+                                            <option value="all">📋 Todas las pólizas</option>
+                                            <option value="expired">🔴 Vencidas</option>
+                                            <option value="expiring">🟡 Por vencer</option>
+                                            <option value="active">🟢 Vigentes</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6">
+                                        <label class="form-label small fw-semibold mb-1">
+                                            <i class="bi bi-tag me-1"></i>Filtrar por Tipo
+                                        </label>
+                                        <select class="form-select form-select-sm" id="filterType" onchange="applyFilters()">
+                                            <option value="all">🛡️ Todos los tipos</option>
+                                            <option value="vehiculo">🚗 Vehículo</option>
+                                            <option value="hogar">🏠 Hogar</option>
+                                            <option value="vida">❤️ Vida</option>
+                                            <option value="mascotas">🐕 Mascotas</option>
+                                            <option value="soat">📋 SOAT</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6">
+                                        <label class="form-label small fw-semibold mb-1">
+                                            <i class="bi bi-building me-1"></i>Filtrar por Aseguradora
+                                        </label>
+                                        <select class="form-select form-select-sm" id="filterCompany" onchange="applyFilters()">
+                                            <option value="all">🏢 Todas las aseguradoras</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6">
+                                        <button class="btn btn-outline-secondary btn-sm w-100" onclick="clearFilters()">
+                                            <i class="bi bi-x-circle me-1"></i>Limpiar Filtros
+                                        </button>
+                                    </div>
+                                </div>
+                                <div id="filterSummary" class="mt-2 small text-muted" style="display: none;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Controles de Paginación Superior -->
+                        <div id="paginationControls" class="pagination-info" style="display: none;">
+                            <div class="d-flex align-items-center gap-3 flex-wrap justify-content-between">
+                                <div class="d-flex align-items-center gap-2">
+                                    <label class="mb-0 text-muted small">Mostrar:</label>
+                                    <select class="form-select form-select-sm" id="itemsPerPage" onchange="changeItemsPerPage()" style="width: auto;">
+                                        <option value="10">10</option>
+                                        <option value="20" selected>20</option>
+                                        <option value="30">30</option>
+                                        <option value="50">50</option>
+                                        <option value="100">100</option>
+                                    </select>
+                                </div>
+                                <div class="text-muted small" id="paginationInfo"></div>
+                            </div>
+                        </div>
+
+                        <!-- Paginación Superior -->
+                        <nav id="paginationNavTop" style="display: none;">
+                            <ul class="pagination justify-content-center mb-0" id="paginationButtonsTop"></ul>
+                        </nav>
+
+                        <!-- Lista de Pólizas -->
+                        <div id="policiesList">
+                            <div class="text-center py-5">
+                                <i class="bi bi-shield-x text-muted" style="font-size: 4rem;"></i>
+                                <p class="text-muted mt-3">No tienes pólizas registradas</p>
+                                <button class="btn btn-primary" onclick="showNewPolicyForm()">
+                                    Agregar tu primera póliza
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Paginación Inferior -->
+                        <nav id="paginationNavBottom" style="display: none;">
+                            <ul class="pagination justify-content-center mb-0" id="paginationButtonsBottom"></ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONTACTOS TAB -->
+            <div class="tab-pane fade" id="contactos">
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h4 class="card-title fw-bold mb-2">Contactos y Beneficios</h4>
+                        <p class="text-muted">Directorio completo de contactos de emergencia y líneas de atención de las
+                            principales aseguradoras.</p>
+                    </div>
+                </div>
+
+                <div id="contactsContainer"></div>
+
+                <div class="card bg-success text-white">
+                    <div class="card-body">
+                        <div class="d-flex align-items-start">
+                            <i class="bi bi-award fs-2 me-3"></i>
+                            <div>
+                                <h5 class="fw-bold mb-3">Beneficios Generales</h5>
+                                <ul class="list-unstyled mb-0">
+                                    <li class="mb-2">• Atención personalizada 24/7 en casos de emergencia</li>
+                                    <li class="mb-2">• Red de talleres y clínicas afiliadas a nivel nacional</li>
+                                    <li class="mb-2">• Asistencia legal y orientación gratuita</li>
+                                    <li class="mb-2">• Descuentos especiales por contratación múltiple</li>
+                                    <li class="mb-2">• App móvil para gestión rápida de siniestros</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SOPORTE TAB -->
+            <div class="tab-pane fade" id="soporte">
+                <div class="row g-4">
+                    <div class="col-lg-8 mx-auto">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4 class="card-title fw-bold mb-2">Formulario de Soporte</h4>
+                                <p class="text-muted mb-4">¿Tienes preguntas o necesitas ayuda? Completa el formulario y
+                                    nuestro equipo te contactará.</p>
+
+                                <div id="supportSuccess" class="alert alert-success d-none">
+                                    <i class="bi bi-check-circle me-2"></i>
+                                    <strong>¡Mensaje Enviado!</strong> Hemos recibido tu solicitud. Te contactaremos
+                                    pronto.
+                                </div>
+
+                                <div id="supportForm">
+                                    <div class="mb-3">
+                                        <label class="form-label fw-semibold">Nombre Completo</label>
+                                        <input type="text" class="form-control" id="supportName"
+                                            placeholder="Tu nombre completo">
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-semibold">Email</label>
+                                            <input type="email" class="form-control" id="supportEmail"
+                                                placeholder="tu@email.com">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-semibold">Teléfono (opcional)</label>
+                                            <input type="tel" class="form-control" id="supportPhone"
+                                                placeholder="999 999 999">
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label fw-semibold">Tipo de Consulta</label>
+                                        <select class="form-select" id="supportSubject">
+                                            <option value="consulta">Consulta General</option>
+                                            <option value="tecnico">Soporte Técnico</option>
+                                            <option value="poliza">Ayuda con Pólizas</option>
+                                            <option value="sugerencia">Sugerencia</option>
+                                            <option value="reclamo">Reclamo</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label fw-semibold">Mensaje</label>
+                                        <textarea class="form-control" id="supportMessage" rows="5"
+                                            placeholder="Describe tu consulta o problema..."></textarea>
+                                    </div>
+                                    <button class="btn btn-primary w-100" onclick="submitSupport()">
+                                        <i class="bi bi-send me-2"></i>Enviar Mensaje
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card mt-4">
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold mb-4">
+                                    <i class="bi bi-bell-fill me-2"></i>Configuración de Alertas y Notificaciones
+                                </h5>
+
+                                <div class="mb-4">
+                                    <label class="form-label fw-semibold">Días de anticipación para alertas de
+                                        vencimiento</label>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <input type="number" class="form-control w-auto" id="alertDays" value="30"
+                                            min="1" max="90" onchange="saveAlertDays()">
+                                        <span class="text-muted">días antes del vencimiento</span>
+                                    </div>
+                                    <p class="text-muted small mt-2">Recibirás alertas cuando una póliza esté a <span
+                                            id="alertDaysDisplay">30</span> días o menos de vencer.</p>
+                                </div>
+
+                                <hr class="my-4">
+
+                                <h6 class="fw-bold mb-3">Canales de Notificación</h6>
+
+                                <div class="card mb-3 border-success">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-start mb-3">
+                                            <div class="d-flex align-items-center">
+                                                <i class="bi bi-bell-fill text-success fs-4 me-3"></i>
+                                                <div>
+                                                    <h6 class="mb-1 fw-bold">Notificaciones del Navegador</h6>
+                                                    <p class="mb-0 small text-muted">Recibe alertas directamente en tu
+                                                        dispositivo</p>
+                                                </div>
+                                            </div>
+                                            <span class="badge bg-success">✓ Disponible</span>
+                                        </div>
+                                        <div class="form-check form-switch mb-2">
+                                            <input class="form-check-input" type="checkbox" id="notifyBrowser"
+                                                onchange="toggleBrowserNotifications()">
+                                            <label class="form-check-label" for="notifyBrowser">
+                                                Activar notificaciones del navegador
+                                            </label>
+                                        </div>
+                                        <div id="browserNotificationStatus" class="alert alert-info small mb-2"
+                                            style="display: none;"></div>
+                                        <button class="btn btn-sm btn-outline-success" onclick="testNotification()">
+                                            <i class="bi bi-bell me-1"></i>Probar notificación
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="card mb-3 border-primary">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-start mb-3">
+                                            <div class="d-flex align-items-center">
+                                                <i class="bi bi-arrow-repeat text-primary fs-4 me-3"></i>
+                                                <div>
+                                                    <h6 class="mb-1 fw-bold">Verificación Automática al Abrir</h6>
+                                                    <p class="mb-0 small text-muted">Revisa las pólizas cada vez que
+                                                        abres la aplicación</p>
+                                                </div>
+                                            </div>
+                                            <span class="badge bg-success">✓ Activa</span>
+                                        </div>
+                                        <div class="form-check form-switch mb-2">
+                                            <input class="form-check-input" type="checkbox" id="autoCheck" checked
+                                                onchange="toggleAutoCheck()">
+                                            <label class="form-check-label" for="autoCheck">
+                                                Verificar automáticamente al iniciar
+                                            </label>
+                                        </div>
+                                        <p class="small text-muted mb-2">Última verificación: <span
+                                                id="lastCheck">-</span></p>
+                                        <button class="btn btn-sm btn-primary" onclick="checkPoliciesNow()">
+                                            <i class="bi bi-arrow-clockwise me-1"></i>Verificar ahora
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card mt-4">
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold mb-3">
+                                    <i class="bi bi-database me-2"></i>Respaldo de Datos
+                                </h5>
+                                <p class="text-muted mb-4">
+                                    Guarda una copia de seguridad de todas tus pólizas o importa datos desde un archivo
+                                    previo.
+                                </p>
+
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <button class="btn btn-success w-100" onclick="exportData()">
+                                            <i class="bi bi-download me-2"></i>Exportar Datos
+                                        </button>
+                                        <p class="text-muted small mt-2 mb-0">Descarga tus pólizas en formato JSON</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <input type="file" id="importFile" accept=".json" style="display: none;"
+                                            onchange="importData(event)">
+                                        <button class="btn btn-primary w-100"
+                                            onclick="document.getElementById('importFile').click()">
+                                            <i class="bi bi-upload me-2"></i>Importar Datos
+                                        </button>
+                                        <p class="text-muted small mt-2 mb-0">Carga un archivo de respaldo previo</p>
+                                    </div>
+                                </div>
+
+                                <div class="alert alert-warning mt-3 mb-0">
+                                    <small>
+                                        <i class="bi bi-info-circle me-1"></i>
+                                        <strong>Importante:</strong> Guarda respaldos regularmente. Al importar datos,
+                                        se reemplazará toda la información actual.
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-1 small">&copy; 2025 Vivo Seguro Grupo G - MVP v1.0</p>
+            <p class="mb-0 small text-muted">Plataforma de gestión integral de seguros</p>
+        </div>
+    </footer>
+
+    <!-- Modal: Nueva/Editar Póliza -->
+    <div class="modal fade" id="policyModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="policyModalTitle">Nueva Póliza</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Tipo de Seguro</label>
+                        <select class="form-select" id="policyType">
+                            <option value="vehiculo">Vehículo</option>
+                            <option value="hogar">Hogar</option>
+                            <option value="vida">Vida</option>
+                            <option value="mascotas">Mascotas</option>
+                            <option value="soat">SOAT</option>
+                        </select>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Aseguradora *</label>
+                            <select class="form-select" id="policyCompanySelect" onchange="toggleCustomCompany()">
+                                <option value="">Selecciona una aseguradora</option>
+                                <optgroup label="Seguros Generales">
+                                    <option value="AIG Seguros Colombia S.A.">AIG Seguros Colombia</option>
+                                    <option value="Allianz Colombia">Allianz Colombia</option>
+                                    <option value="Aseguradora Solidaria de Colombia">Aseguradora Solidaria</option>
+                                    <option value="AXA Colpatria Seguros S.A.">AXA Colpatria Seguros</option>
+                                    <option value="Chubb Seguros Colombia S.A.">Chubb Seguros</option>
+                                    <option value="Everest Seguros Colombia">Everest Seguros</option>
+                                    <option value="HDI Seguros S.A.">HDI Seguros</option>
+                                    <option value="La Equidad Seguros Generales">La Equidad Seguros</option>
+                                    <option value="La Previsora S.A.">La Previsora</option>
+                                    <option value="Mapfre Seguros Generales">Mapfre Seguros</option>
+                                    <option value="Mundial de Seguros S.A.">Mundial de Seguros</option>
+                                    <option value="Nacional de Seguros S.A.">Nacional de Seguros</option>
+                                    <option value="SBS Seguros Colombia S.A.">SBS Seguros</option>
+                                    <option value="Seguros del Estado S.A.">Seguros del Estado</option>
+                                    <option value="Zurich Colombia Seguros">Zurich Colombia</option>
+                                </optgroup>
+                                <optgroup label="Seguros de Vida">
+                                    <option value="AXA Colpatria Seguros de Vida">AXA Colpatria Vida</option>
+                                    <option value="BBVA Seguros de Vida Colombia">BBVA Seguros de Vida</option>
+                                    <option value="BNP Paribas Cardif Seguros de Vida">BNP Paribas Cardif</option>
+                                    <option value="Chubb Seguros de Vida Colombia">Chubb Vida</option>
+                                    <option value="Colmena Seguros S.A.">Colmena Seguros</option>
+                                    <option value="Colsanitas Seguros S.A.">Colsanitas Seguros</option>
+                                    <option value="Compañía de Seguros de Vida Aurora">Aurora Seguros de Vida</option>
+                                    <option value="Compañía de Seguros de Vida Bolívar">Bolívar Seguros de Vida</option>
+                                    <option value="Mapfre Colombia Vida Seguros">Mapfre Vida</option>
+                                    <option value="MetLife Colombia Seguros de Vida">MetLife Colombia</option>
+                                    <option value="Positiva Compañía de Seguros">Positiva Seguros</option>
+                                    <option value="Seguros de Vida Alfa S.A.">Alfa Seguros de Vida</option>
+                                    <option value="Seguros de Vida Suramericana (SURA)">SURA Vida</option>
+                                    <option value="Skandia Seguros de Vida">Skandia Vida</option>
+                                </optgroup>
+                                <optgroup label="ARL - Riesgos Laborales">
+                                    <option value="ARL AXA Colpatria">ARL AXA Colpatria</option>
+                                    <option value="ARL Colmena">ARL Colmena</option>
+                                    <option value="ARL Positiva">ARL Positiva</option>
+                                    <option value="ARL Seguros Bolívar">ARL Bolívar</option>
+                                    <option value="ARL SURA">ARL SURA</option>
+                                </optgroup>
+                                <option value="otra">➕ Otra (Agregar nueva)</option>
+                            </select>
+                            <input type="text" class="form-control mt-2" id="policyCompany"
+                                placeholder="Escribe el nombre de la aseguradora" style="display: none;">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Número de Póliza *</label>
+                            <input type="text" class="form-control" id="policyNumber" placeholder="Número de póliza">
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Fecha de Inicio *</label>
+                            <input type="date" class="form-control" id="policyStartDate">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Fecha de Vencimiento *</label>
+                            <input type="date" class="form-control" id="policyExpiryDate">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Prima Mensual/Anual</label>
+                        <input type="text" class="form-control" id="policyPremium" placeholder="Ej: S/ 150.00">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Cobertura</label>
+                        <textarea class="form-control" id="policyCoverage" rows="3"
+                            placeholder="Describe las coberturas principales"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Beneficios Adicionales</label>
+                        <textarea class="form-control" id="policyBenefits" rows="3"
+                            placeholder="Beneficios extras, descuentos, servicios incluidos"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Teléfono de Contacto</label>
+                        <input type="tel" class="form-control" id="policyPhone"
+                            placeholder="Teléfono de la aseguradora">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" onclick="savePolicy()">
+                        <i class="bi bi-check-circle me-2"></i><span id="savePolicyBtnText">Guardar Póliza</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Detalle de Póliza -->
+    <div class="modal fade" id="detailModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="detailModalTitle"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="detailModalBody"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-primary" onclick="editFromDetail()">
+                        <i class="bi bi-pencil me-2"></i>Editar Póliza
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Data Storage
+        let policies = [];
+        let alertDays = 30;
+        let editingPolicyId = null;
+        let currentDetailPolicy = null;
+        let notificationsEnabled = false;
+        let autoCheckEnabled = true;
+
+        // Pagination variables
+        let currentPage = 1;
+        let itemsPerPage = 20;
+
+        // Filter variables
+        let filterStatus = 'all'; // all, expired, expiring, active
+        let filterType = 'all'; // all, vehiculo, hogar, vida, mascotas, soat
+        let filterCompany = 'all'; // all, or company name
+
+        // Emergency Contacts
+        const emergencyContacts = {
+            vehiculo: [
+                { name: 'SURA', phone: '01 8000 51 7872', emergency: '(1) 486 8400', email: 'servicioalcliente@segurossura.com.co' },
+                { name: 'Allianz', phone: '01 8000 122 022', emergency: '(1) 581 5555', email: 'contactenos@allianz.co' },
+                { name: 'AXA Colpatria', phone: '01 8000 122 322', emergency: '(1) 744 4444', email: 'servicioalcliente@axa-colpatria.co' },
+                { name: 'Mapfre', phone: '01 8000 112 021', emergency: '(1) 742 8888', email: 'servicioalcliente@mapfre.com.co' },
+                { name: 'Zurich', phone: '01 8000 112 012', emergency: '(1) 423 8888', email: 'colombia@zurich.com' },
+                { name: 'HDI Seguros', phone: '01 8000 114 434', emergency: '(1) 644 8888', email: 'servicioalcliente@hdi.com.co' }
+            ],
+            hogar: [
+                { name: 'SURA', phone: '01 8000 51 7872', emergency: '(1) 486 8400', email: 'servicioalcliente@segurossura.com.co' },
+                { name: 'Allianz', phone: '01 8000 122 022', emergency: '(1) 581 5555', email: 'contactenos@allianz.co' },
+                { name: 'AXA Colpatria', phone: '01 8000 122 322', emergency: '(1) 744 4444', email: 'servicioalcliente@axa-colpatria.co' },
+                { name: 'La Equidad', phone: '01 8000 413 300', emergency: '(1) 330 0000', email: 'callcenter@laequidadseguros.coop' },
+                { name: 'Mapfre', phone: '01 8000 112 021', emergency: '(1) 742 8888', email: 'servicioalcliente@mapfre.com.co' },
+                { name: 'Bolívar Seguros', phone: '(1) 423 8888', emergency: '(1) 423 8000', email: 'atencionclientes@segurosbolivar.com' }
+            ],
+            vida: [
+                { name: 'SURA Vida', phone: '01 8000 51 7872', email: 'servicioalcliente@segurossura.com.co' },
+                { name: 'AXA Colpatria Vida', phone: '01 8000 122 322', email: 'servicioalcliente@axa-colpatria.co' },
+                { name: 'Mapfre Vida', phone: '01 8000 112 021', email: 'servicioalcliente@mapfre.com.co' },
+                { name: 'Skandia', phone: '(1) 658 4000', email: 'servicio.cliente@skandia.com.co' },
+                { name: 'MetLife', phone: '(1) 307 7070', email: 'atencion.cliente@metlife.com.co' },
+                { name: 'Bolívar Vida', phone: '(1) 423 8888', email: 'atencionclientes@segurosbolivar.com' }
+            ],
+            soat: [
+                { name: 'SURA', phone: '01 8000 51 7872', emergency: '(1) 486 8400', email: 'servicioalcliente@segurossura.com.co' },
+                { name: 'Allianz', phone: '01 8000 122 022', emergency: '(1) 581 5555', email: 'contactenos@allianz.co' },
+                { name: 'AXA Colpatria', phone: '01 8000 122 322', emergency: '(1) 744 4444', email: 'servicioalcliente@axa-colpatria.co' },
+                { name: 'Mapfre', phone: '01 8000 112 021', emergency: '(1) 742 8888', email: 'servicioalcliente@mapfre.com.co' },
+                { name: 'HDI Seguros', phone: '01 8000 114 434', emergency: '(1) 644 8888', email: 'servicioalcliente@hdi.com.co' },
+                { name: 'Seguros del Estado', phone: '01 8000 111 170', emergency: '(1) 423 9000', email: 'contactenos@segurosdelestado.com' }
+            ],
+            mascotas: [
+                { name: 'SURA', phone: '01 8000 51 7872', email: 'servicioalcliente@segurossura.com.co' },
+                { name: 'AXA Colpatria', phone: '01 8000 122 322', email: 'servicioalcliente@axa-colpatria.co' },
+                { name: 'Mapfre', phone: '01 8000 112 021', email: 'servicioalcliente@mapfre.com.co' }
+            ]
+        };
+
+        // Initialize App
+        function init() {
+            loadData();
+            populateCompanyFilter(); // Populate company filter after loading data
+            renderPolicies();
+            renderContacts();
+            updateStats();
+            updateHomeStats();
+            checkNotificationPermission();
+            loadLastCheckTime();
+
+            if (autoCheckEnabled && policies.length > 0) {
+                setTimeout(() => {
+                    checkPoliciesNow();
+                }, 1000);
+            }
+        }
+
+        // Load Data from LocalStorage
+        function loadData() {
+            const savedPolicies = localStorage.getItem('vivoSeguroPolicies');
+            const savedAlertDays = localStorage.getItem('vivoSeguroAlertDays');
+            const savedNotificationsEnabled = localStorage.getItem('vivoSeguroNotificationsEnabled');
+            const savedAutoCheckEnabled = localStorage.getItem('vivoSeguroAutoCheckEnabled');
+            const savedItemsPerPage = localStorage.getItem('vivoSeguroItemsPerPage');
+            const savedCurrentPage = localStorage.getItem('vivoSeguroCurrentPage');
+            const savedFilterStatus = localStorage.getItem('vivoSeguroFilterStatus');
+            const savedFilterType = localStorage.getItem('vivoSeguroFilterType');
+            const savedFilterCompany = localStorage.getItem('vivoSeguroFilterCompany');
+
+            if (savedPolicies) {
+                policies = JSON.parse(savedPolicies);
+            }
+
+            if (savedAlertDays) {
+                alertDays = parseInt(savedAlertDays);
+                document.getElementById('alertDays').value = alertDays;
+                document.getElementById('alertDaysDisplay').textContent = alertDays;
+            }
+
+            if (savedNotificationsEnabled === 'true') {
+                notificationsEnabled = true;
+                document.getElementById('notifyBrowser').checked = true;
+            }
+
+            if (savedAutoCheckEnabled === 'false') {
+                autoCheckEnabled = false;
+                document.getElementById('autoCheck').checked = false;
+            }
+
+            if (savedItemsPerPage) {
+                itemsPerPage = parseInt(savedItemsPerPage);
+                document.getElementById('itemsPerPage').value = itemsPerPage;
+            }
+
+            if (savedCurrentPage) {
+                currentPage = parseInt(savedCurrentPage);
+            }
+
+            if (savedFilterStatus) {
+                filterStatus = savedFilterStatus;
+                document.getElementById('filterStatus').value = filterStatus;
+            }
+
+            if (savedFilterType) {
+                filterType = savedFilterType;
+                document.getElementById('filterType').value = filterType;
+            }
+
+            if (savedFilterCompany) {
+                filterCompany = savedFilterCompany;
+            }
+
+            // Populate company filter with current policies
+            populateCompanyFilter();
+            updateFilterSummary();
+        }
+
+        // Save Data to LocalStorage
+        function saveData() {
+            localStorage.setItem('vivoSeguroPolicies', JSON.stringify(policies));
+            localStorage.setItem('vivoSeguroAlertDays', alertDays.toString());
+            localStorage.setItem('vivoSeguroItemsPerPage', itemsPerPage.toString());
+            localStorage.setItem('vivoSeguroCurrentPage', currentPage.toString());
+        }
+
+        // Calculate Days to Expiry
+        function calculateDaysToExpiry(expiryDate) {
+            const today = new Date();
+            const expiry = new Date(expiryDate);
+            const diffTime = expiry - today;
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            return diffDays;
+        }
+
+        // Get Status
+        function getStatus(daysToExpiry) {
+            if (daysToExpiry < 0) {
+                return { text: 'VENCIDA', class: 'bg-danger text-white', border: 'border-danger' };
+            } else if (daysToExpiry === 0) {
+                return { text: 'VENCE HOY', class: 'bg-warning text-dark', border: 'border-warning' };
+            } else if (daysToExpiry <= alertDays) {
+                return { text: `${daysToExpiry} días`, class: 'bg-warning text-dark', border: 'border-warning' };
+            } else {
+                return { text: `${daysToExpiry} días`, class: 'bg-success text-white', border: 'border-success' };
+            }
+        }
+
+        // Get Policy Icon
+        function getPolicyIcon(type, returnImage = false) {
+            const icons = {
+                vehiculo: {
+                    class: 'bi-car-front',
+                    image: 'https://cdn-icons-png.flaticon.com/512/3202/3202926.png',
+                    emoji: '🚗'
+                },
+                hogar: {
+                    class: 'bi-house',
+                    image: 'https://cdn-icons-png.flaticon.com/512/619/619032.png',
+                    emoji: '🏠'
+                },
+                vida: {
+                    class: 'bi-heart-pulse',
+                    image: 'https://cdn-icons-png.flaticon.com/512/833/833472.png',
+                    emoji: '❤️'
+                },
+                mascotas: {
+                    class: 'bi-heart',
+                    image: 'https://cdn-icons-png.flaticon.com/512/2138/2138508.png',
+                    emoji: '🐕'
+                },
+                soat: {
+                    class: 'bi-file-text',
+                    image: 'https://cdn-icons-png.flaticon.com/512/2921/2921222.png',
+                    emoji: '📋'
+                }
+            };
+            
+            const icon = icons[type] || {
+                class: 'bi-shield-check',
+                image: 'https://cdn-icons-png.flaticon.com/512/3032/3032220.png',
+                emoji: '🛡️'
+            };
+            
+            if (returnImage) return icon.image;
+            return icon.class;
+        }
+
+        // Populate Company Filter
+        function populateCompanyFilter() {
+            const companySelect = document.getElementById('filterCompany');
+            
+            if (!companySelect) {
+                console.error('Filter company element not found');
+                return;
+            }
+            
+            // Get unique companies from policies
+            const companies = [...new Set(policies.map(p => p.company))].sort();
+            
+            // Clear existing options except the first one
+            companySelect.innerHTML = '<option value="all">🏢 Todas las aseguradoras</option>';
+            
+            // Add company options
+            companies.forEach(company => {
+                const option = document.createElement('option');
+                option.value = company;
+                option.textContent = company;
+                companySelect.appendChild(option);
+            });
+            
+            // Restore saved filter if exists
+            if (filterCompany && filterCompany !== 'all') {
+                companySelect.value = filterCompany;
+            }
+        }
+
+        // Get Filtered Policies
+        function getFilteredPolicies() {
+            let filtered = [...policies];
+
+            // Filter by status
+            if (filterStatus !== 'all') {
+                filtered = filtered.filter(policy => {
+                    const days = calculateDaysToExpiry(policy.expiryDate);
+                    
+                    if (filterStatus === 'expired') {
+                        return days < 0;
+                    } else if (filterStatus === 'expiring') {
+                        return days >= 0 && days <= alertDays;
+                    } else if (filterStatus === 'active') {
+                        return days > alertDays;
+                    }
+                    return true;
+                });
+            }
+
+            // Filter by type
+            if (filterType !== 'all') {
+                filtered = filtered.filter(policy => policy.type === filterType);
+            }
+
+            // Filter by company
+            if (filterCompany !== 'all') {
+                filtered = filtered.filter(policy => policy.company === filterCompany);
+            }
+
+            return filtered;
+        }
+
+        // Apply Filters
+        function applyFilters() {
+            filterStatus = document.getElementById('filterStatus').value;
+            filterType = document.getElementById('filterType').value;
+            filterCompany = document.getElementById('filterCompany').value;
+            
+            currentPage = 1; // Reset to first page
+            localStorage.setItem('vivoSeguroFilterStatus', filterStatus);
+            localStorage.setItem('vivoSeguroFilterType', filterType);
+            localStorage.setItem('vivoSeguroFilterCompany', filterCompany);
+            
+            updateFilterSummary();
+            renderPolicies();
+        }
+
+        // Clear Filters
+        function clearFilters() {
+            filterStatus = 'all';
+            filterType = 'all';
+            filterCompany = 'all';
+            
+            document.getElementById('filterStatus').value = 'all';
+            document.getElementById('filterType').value = 'all';
+            document.getElementById('filterCompany').value = 'all';
+            
+            currentPage = 1;
+            localStorage.removeItem('vivoSeguroFilterStatus');
+            localStorage.removeItem('vivoSeguroFilterType');
+            localStorage.removeItem('vivoSeguroFilterCompany');
+            
+            updateFilterSummary();
+            renderPolicies();
+        }
+
+        // Update Filter Summary
+        function updateFilterSummary() {
+            const summary = document.getElementById('filterSummary');
+            const filteredPolicies = getFilteredPolicies();
+            
+            if (filterStatus === 'all' && filterType === 'all' && filterCompany === 'all') {
+                summary.style.display = 'none';
+                return;
+            }
+
+            summary.style.display = 'block';
+            
+            let summaryText = `<i class="bi bi-info-circle me-1"></i>Mostrando ${filteredPolicies.length} de ${policies.length} pólizas`;
+            
+            const filters = [];
+            if (filterStatus !== 'all') {
+                const statusNames = {
+                    'expired': 'vencidas',
+                    'expiring': 'por vencer',
+                    'active': 'vigentes'
+                };
+                filters.push(`Estado: <strong>${statusNames[filterStatus]}</strong>`);
+            }
+            
+            if (filterType !== 'all') {
+                const typeNames = {
+                    'vehiculo': 'Vehículo',
+                    'hogar': 'Hogar',
+                    'vida': 'Vida',
+                    'mascotas': 'Mascotas',
+                    'soat': 'SOAT'
+                };
+                filters.push(`Tipo: <strong>${typeNames[filterType]}</strong>`);
+            }
+            
+            if (filterCompany !== 'all') {
+                filters.push(`Aseguradora: <strong>${filterCompany}</strong>`);
+            }
+            
+            if (filters.length > 0) {
+                summaryText += ' • ' + filters.join(' • ');
+            }
+            
+            summary.innerHTML = summaryText;
+        }
+
+        // Change Items Per Page
+        function changeItemsPerPage() {
+            itemsPerPage = parseInt(document.getElementById('itemsPerPage').value);
+            currentPage = 1;
+            saveData();
+            renderPolicies();
+        }
+
+        // Go to Page
+        function goToPage(page) {
+            const filteredPolicies = getFilteredPolicies();
+            const totalPages = Math.ceil(filteredPolicies.length / itemsPerPage);
+            if (page < 1 || page > totalPages) return;
+            
+            currentPage = page;
+            saveData();
+            renderPolicies();
+            
+            // Scroll to top of policies list
+            document.getElementById('policiesList').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Render Pagination
+        function renderPagination() {
+            const filteredPolicies = getFilteredPolicies();
+            const totalPages = Math.ceil(filteredPolicies.length / itemsPerPage);
+            
+            if (totalPages <= 1) {
+                document.getElementById('paginationControls').style.display = 'none';
+                document.getElementById('paginationNavTop').style.display = 'none';
+                document.getElementById('paginationNavBottom').style.display = 'none';
+                return;
+            }
+
+            document.getElementById('paginationControls').style.display = 'block';
+            document.getElementById('paginationNavTop').style.display = 'block';
+            document.getElementById('paginationNavBottom').style.display = 'block';
+
+            // Update info
+            const start = (currentPage - 1) * itemsPerPage + 1;
+            const end = Math.min(currentPage * itemsPerPage, filteredPolicies.length);
+            document.getElementById('paginationInfo').textContent = 
+                `Mostrando ${start}-${end} de ${filteredPolicies.length} pólizas`;
+
+            // Generate buttons HTML
+            let buttonsHTML = '';
+
+            // First page button
+            buttonsHTML += `
+                <li class="page-item ${currentPage === 1 ? 'disabled' : ''}">
+                    <a class="page-link" href="#" onclick="goToPage(1); return false;">
+                        <i class="bi bi-chevron-double-left"></i>
+                    </a>
+                </li>
+            `;
+
+            // Previous button
+            buttonsHTML += `
+                <li class="page-item ${currentPage === 1 ? 'disabled' : ''}">
+                    <a class="page-link" href="#" onclick="goToPage(${currentPage - 1}); return false;">
+                        <i class="bi bi-chevron-left"></i>
+                    </a>
+                </li>
+            `;
+
+            // Page numbers
+            const maxButtons = 5;
+            let startPage = Math.max(1, currentPage - Math.floor(maxButtons / 2));
+            let endPage = Math.min(totalPages, startPage + maxButtons - 1);
+
+            if (endPage - startPage < maxButtons - 1) {
+                startPage = Math.max(1, endPage - maxButtons + 1);
+            }
+
+            for (let i = startPage; i <= endPage; i++) {
+                buttonsHTML += `
+                    <li class="page-item ${i === currentPage ? 'active' : ''}">
+                        <a class="page-link" href="#" onclick="goToPage(${i}); return false;">${i}</a>
+                    </li>
+                `;
+            }
+
+            // Next button
+            buttonsHTML += `
+                <li class="page-item ${currentPage === totalPages ? 'disabled' : ''}">
+                    <a class="page-link" href="#" onclick="goToPage(${currentPage + 1}); return false;">
+                        <i class="bi bi-chevron-right"></i>
+                    </a>
+                </li>
+            `;
+
+            // Last page button
+            buttonsHTML += `
+                <li class="page-item ${currentPage === totalPages ? 'disabled' : ''}">
+                    <a class="page-link" href="#" onclick="goToPage(${totalPages}); return false;">
+                        <i class="bi bi-chevron-double-right"></i>
+                    </a>
+                </li>
+            `;
+
+            // Update both pagination navs
+            document.getElementById('paginationButtonsTop').innerHTML = buttonsHTML;
+            document.getElementById('paginationButtonsBottom').innerHTML = buttonsHTML;
+        }
+
+        // Show New Policy Form
+        function showNewPolicyForm() {
+            editingPolicyId = null;
+            document.getElementById('policyModalTitle').textContent = 'Nueva Póliza';
+            document.getElementById('savePolicyBtnText').textContent = 'Guardar Póliza';
+
+            document.getElementById('policyType').value = 'vehiculo';
+            document.getElementById('policyCompanySelect').value = '';
+            document.getElementById('policyCompany').value = '';
+            document.getElementById('policyCompany').style.display = 'none';
+            document.getElementById('policyNumber').value = '';
+            document.getElementById('policyStartDate').value = '';
+            document.getElementById('policyExpiryDate').value = '';
+            document.getElementById('policyPremium').value = '';
+            document.getElementById('policyCoverage').value = '';
+            document.getElementById('policyBenefits').value = '';
+            document.getElementById('policyPhone').value = '';
+
+            const tab = new bootstrap.Tab(document.querySelector('[data-bs-target="#polizas"]'));
+            tab.show();
+
+            const modal = new bootstrap.Modal(document.getElementById('policyModal'));
+            modal.show();
+        }
+
+        // Toggle Custom Company Field
+        function toggleCustomCompany() {
+            const select = document.getElementById('policyCompanySelect');
+            const input = document.getElementById('policyCompany');
+
+            if (select.value === 'otra') {
+                input.style.display = 'block';
+                input.value = '';
+                input.focus();
+            } else {
+                input.style.display = 'none';
+                input.value = select.value;
+            }
+        }
+
+        // Edit Policy
+        function editPolicy(id) {
+            const policy = policies.find(p => p.id === id);
+            if (!policy) return;
+
+            editingPolicyId = id;
+            document.getElementById('policyModalTitle').textContent = 'Editar Póliza';
+            document.getElementById('savePolicyBtnText').textContent = 'Actualizar Póliza';
+
+            document.getElementById('policyType').value = policy.type;
+
+            const select = document.getElementById('policyCompanySelect');
+            const options = Array.from(select.options).map(opt => opt.value);
+
+            if (options.includes(policy.company)) {
+                select.value = policy.company;
+                document.getElementById('policyCompany').style.display = 'none';
+                document.getElementById('policyCompany').value = policy.company;
+            } else {
+                select.value = 'otra';
+                document.getElementById('policyCompany').style.display = 'block';
+                document.getElementById('policyCompany').value = policy.company;
+            }
+
+            document.getElementById('policyNumber').value = policy.policyNumber;
+            document.getElementById('policyStartDate').value = policy.startDate;
+            document.getElementById('policyExpiryDate').value = policy.expiryDate;
+            document.getElementById('policyPremium').value = policy.premium || '';
+            document.getElementById('policyCoverage').value = policy.coverage || '';
+            document.getElementById('policyBenefits').value = policy.benefits || '';
+            document.getElementById('policyPhone').value = policy.contactPhone || '';
+
+            const modal = new bootstrap.Modal(document.getElementById('policyModal'));
+            modal.show();
+        }
+
+        // Save Policy
+        function savePolicy() {
+            const companySelect = document.getElementById('policyCompanySelect');
+            let company = '';
+
+            if (companySelect.value === 'otra') {
+                company = document.getElementById('policyCompany').value.trim();
+            } else {
+                company = companySelect.value;
+            }
+
+            const policyNumber = document.getElementById('policyNumber').value.trim();
+            const startDate = document.getElementById('policyStartDate').value;
+            const expiryDate = document.getElementById('policyExpiryDate').value;
+
+            if (!company || !policyNumber || !startDate || !expiryDate) {
+                alert('Por favor completa los campos obligatorios (Aseguradora, Número de Póliza, Fecha de Inicio y Fecha de Vencimiento)');
+                return;
+            }
+
+            const policyData = {
+                type: document.getElementById('policyType').value,
+                company: company,
+                policyNumber: policyNumber,
+                startDate: startDate,
+                expiryDate: expiryDate,
+                premium: document.getElementById('policyPremium').value,
+                coverage: document.getElementById('policyCoverage').value,
+                benefits: document.getElementById('policyBenefits').value,
+                contactPhone: document.getElementById('policyPhone').value
+            };
+
+            if (editingPolicyId) {
+                const index = policies.findIndex(p => p.id === editingPolicyId);
+                policies[index] = { ...policyData, id: editingPolicyId };
+            } else {
+                policies.push({ ...policyData, id: Date.now() });
+            }
+
+            saveData();
+            renderPolicies();
+            updateStats();
+            updateHomeStats();
+            populateCompanyFilter();
+
+            const modal = bootstrap.Modal.getInstance(document.getElementById('policyModal'));
+            modal.hide();
+        }
+
+        // Delete Policy
+        function deletePolicy(id) {
+            if (!confirm('¿Estás seguro de eliminar esta póliza?')) return;
+
+            policies = policies.filter(p => p.id !== id);
+            
+            // Adjust current page if needed
+            const filteredPolicies = getFilteredPolicies();
+            const totalPages = Math.ceil(filteredPolicies.length / itemsPerPage);
+            if (currentPage > totalPages && totalPages > 0) {
+                currentPage = totalPages;
+            }
+
+            saveData();
+            renderPolicies();
+            updateStats();
+            updateHomeStats();
+            populateCompanyFilter();
+        }
+
+        // View Policy Detail
+        function viewPolicyDetail(id) {
+            const policy = policies.find(p => p.id === id);
+            if (!policy) return;
+
+            currentDetailPolicy = policy;
+            const daysToExpiry = calculateDaysToExpiry(policy.expiryDate);
+            const status = getStatus(daysToExpiry);
+
+            document.getElementById('detailModalTitle').innerHTML = `
+                <img src="${getPolicyIcon(policy.type, true)}" 
+                     alt="${policy.type}"
+                     style="width: 32px; height: 32px; margin-right: 10px; vertical-align: middle;">
+                ${policy.company} - ${policy.type.toUpperCase()}
+            `;
+
+            document.getElementById('detailModalBody').innerHTML = `
+                <div class="alert ${status.class} d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h6 class="mb-0">Estado de la Póliza</h6>
+                        <h3 class="mb-0 fw-bold">${status.text}</h3>
+                    </div>
+                    <i class="bi bi-calendar fs-1 opacity-50"></i>
+                </div>
+                
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <div class="bg-light p-3 rounded">
+                            <small class="text-muted">Número de Póliza</small>
+                            <p class="mb-0 fw-bold">${policy.policyNumber}</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="bg-light p-3 rounded">
+                            <small class="text-muted">Prima</small>
+                            <p class="mb-0 fw-bold">${policy.premium || 'No especificada'}</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="bg-light p-3 rounded">
+                            <small class="text-muted">Fecha de Inicio</small>
+                            <p class="mb-0 fw-bold">${new Date(policy.startDate).toLocaleDateString('es-PE', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="bg-light p-3 rounded">
+                            <small class="text-muted">Fecha de Vencimiento</small>
+                            <p class="mb-0 fw-bold">${new Date(policy.expiryDate).toLocaleDateString('es-PE', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+                        </div>
+                    </div>
+                </div>
+                
+                ${policy.coverage ? `
+                    <div class="border rounded p-3 mb-3">
+                        <h6 class="fw-bold mb-2"><i class="bi bi-shield-check text-primary me-2"></i>Cobertura</h6>
+                        <p class="mb-0" style="white-space: pre-line;">${policy.coverage}</p>
+                    </div>
+                ` : ''}
+                
+                ${policy.benefits ? `
+                    <div class="border rounded p-3 mb-3">
+                        <h6 class="fw-bold mb-2"><i class="bi bi-award text-success me-2"></i>Beneficios Adicionales</h6>
+                        <p class="mb-0" style="white-space: pre-line;">${policy.benefits}</p>
+                    </div>
+                ` : ''}
+                
+                ${policy.contactPhone ? `
+                    <div class="alert alert-info mb-0">
+                        <h6 class="fw-bold mb-2"><i class="bi bi-telephone me-2"></i>Contacto de la Aseguradora</h6>
+                        <p class="mb-0 fw-bold">${policy.contactPhone}</p>
+                    </div>
+                ` : ''}
+            `;
+
+            const modal = new bootstrap.Modal(document.getElementById('detailModal'));
+            modal.show();
+        }
+
+        // Edit from Detail Modal
+        function editFromDetail() {
+            const modal = bootstrap.Modal.getInstance(document.getElementById('detailModal'));
+            modal.hide();
+
+            if (currentDetailPolicy) {
+                editPolicy(currentDetailPolicy.id);
+            }
+        }
+
+        // Render Policies
+        function renderPolicies() {
+            const container = document.getElementById('policiesList');
+            const filteredPolicies = getFilteredPolicies();
+
+            if (filteredPolicies.length === 0) {
+                if (filterStatus !== 'all' || filterType !== 'all') {
+                    // No results for current filters
+                    container.innerHTML = `
+                        <div class="text-center py-5">
+                            <i class="bi bi-search text-muted" style="font-size: 4rem;"></i>
+                            <p class="text-muted mt-3 mb-2">No se encontraron pólizas con los filtros aplicados</p>
+                            <button class="btn btn-outline-primary btn-sm" onclick="clearFilters()">
+                                <i class="bi bi-x-circle me-1"></i>Limpiar Filtros
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    // No policies at all
+                    container.innerHTML = `
+                        <div class="text-center py-5">
+                            <i class="bi bi-shield-x text-muted" style="font-size: 4rem;"></i>
+                            <p class="text-muted mt-3">No tienes pólizas registradas</p>
+                            <button class="btn btn-primary" onclick="showNewPolicyForm()">
+                                Agregar tu primera póliza
+                            </button>
+                        </div>
+                    `;
+                }
+                document.getElementById('paginationControls').style.display = 'none';
+                document.getElementById('paginationNavTop').style.display = 'none';
+                document.getElementById('paginationNavBottom').style.display = 'none';
+                return;
+            }
+
+            // Render alerts (only for unfiltered view or relevant filtered views)
+            const activeAlerts = policies.filter(p => {
+                const days = calculateDaysToExpiry(p.expiryDate);
+                return days <= alertDays && days >= 0;
+            });
+
+            const expiredPolicies = policies.filter(p => calculateDaysToExpiry(p.expiryDate) < 0);
+
+            let alertsHTML = '';
+
+            if (expiredPolicies.length > 0 && (filterStatus === 'all' || filterStatus === 'expired')) {
+                alertsHTML += `
+                    <div class="alert alert-danger alert-custom border-danger mb-3">
+                        <h6 class="alert-heading fw-bold">
+                            <i class="bi bi-exclamation-triangle me-2"></i>Pólizas Vencidas - ¡Acción Requerida!
+                        </h6>
+                        <ul class="mb-0 small">
+                            ${expiredPolicies.slice(0, 5).map(p => `<li>${p.company} - ${p.type.toUpperCase()} (Póliza: ${p.policyNumber})</li>`).join('')}
+                            ${expiredPolicies.length > 5 ? `<li class="text-muted">... y ${expiredPolicies.length - 5} más</li>` : ''}
+                        </ul>
+                    </div>
+                `;
+            }
+
+            if (activeAlerts.length > 0 && (filterStatus === 'all' || filterStatus === 'expiring')) {
+                alertsHTML += `
+                    <div class="alert alert-warning alert-custom border-warning mb-3">
+                        <h6 class="alert-heading fw-bold">
+                            <i class="bi bi-clock me-2"></i>Próximos Vencimientos
+                        </h6>
+                        <ul class="mb-0 small">
+                            ${activeAlerts.slice(0, 5).map(p => `<li>${p.company} - ${p.type.toUpperCase()} vence en ${calculateDaysToExpiry(p.expiryDate)} días</li>`).join('')}
+                            ${activeAlerts.length > 5 ? `<li class="text-muted">... y ${activeAlerts.length - 5} más</li>` : ''}
+                        </ul>
+                    </div>
+                `;
+            }
+
+            document.getElementById('alertsContainer').innerHTML = alertsHTML;
+
+            // Calculate pagination
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const paginatedPolicies = filteredPolicies.slice(startIndex, endIndex);
+
+            // Render policies
+            container.innerHTML = `
+                <div class="row g-3">
+                    ${paginatedPolicies.map(policy => {
+                const daysToExpiry = calculateDaysToExpiry(policy.expiryDate);
+                const status = getStatus(daysToExpiry);
+
+                return `
+                            <div class="col-12">
+                                <div class="policy-card card ${status.border} ${status.class}">
+                                    <div class="card-body">
+                                        <div class="row align-items-start">
+                                            <div class="col-md-8">
+                                                <div class="d-flex align-items-start gap-3">
+                                                    <div class="bg-white p-3 rounded text-center">
+                                                        <img src="${getPolicyIcon(policy.type, true)}" 
+                                                             alt="${policy.type}"
+                                                             class="policy-image"
+                                                             style="width: 50px; height: 50px; object-fit: contain;">
+                                                    </div>
+                                                    <div class="flex-fill">
+                                                        <div class="d-flex align-items-center gap-2 mb-2">
+                                                            <h5 class="mb-0 fw-bold">${policy.company}</h5>
+                                                            <span class="badge bg-white text-dark">${policy.type.toUpperCase()}</span>
+                                                        </div>
+                                                        <p class="mb-2 small opacity-90">Póliza: ${policy.policyNumber}</p>
+                                                        <div class="row g-2 small">
+                                                            <div class="col-sm-6">
+                                                                <span class="opacity-75">Vence:</span> <strong>${new Date(policy.expiryDate).toLocaleDateString()}</strong>
+                                                            </div>
+                                                            ${policy.premium ? `<div class="col-sm-6"><span class="opacity-75">Prima:</span> <strong>${policy.premium}</strong></div>` : ''}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="text-md-end">
+                                                    <p class="small opacity-75 mb-1">Estado</p>
+                                                    <p class="h4 fw-bold mb-3">${status.text}</p>
+                                                    <div class="d-flex gap-2 justify-content-md-end">
+                                                        <button class="btn btn-sm btn-light" onclick="viewPolicyDetail(${policy.id})" title="Ver detalle">
+                                                            <i class="bi bi-eye"></i>
+                                                        </button>
+                                                        <button class="btn btn-sm btn-light" onclick="editPolicy(${policy.id})" title="Editar">
+                                                            <i class="bi bi-pencil"></i>
+                                                        </button>
+                                                        <button class="btn btn-sm btn-light" onclick="deletePolicy(${policy.id})" title="Eliminar">
+                                                            <i class="bi bi-trash"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+            }).join('')}
+                </div>
+            `;
+
+            // Render pagination
+            renderPagination();
+        }
+
+        // Update Stats
+        function updateStats() {
+            document.getElementById('totalPolicies').textContent = policies.length;
+
+            const activeAlerts = policies.filter(p => {
+                const days = calculateDaysToExpiry(p.expiryDate);
+                return days <= alertDays && days >= 0;
+            });
+
+            const expiredPolicies = policies.filter(p => calculateDaysToExpiry(p.expiryDate) < 0);
+
+            document.getElementById('expiringPolicies').textContent = activeAlerts.length;
+            document.getElementById('expiredPolicies').textContent = expiredPolicies.length;
+        }
+
+        // Update Home Stats
+        function updateHomeStats() {
+            const statsCard = document.getElementById('homeStatsCard');
+            const statsContainer = document.getElementById('homeStats');
+
+            if (policies.length === 0) {
+                statsCard.style.display = 'none';
+                return;
+            }
+
+            statsCard.style.display = 'block';
+
+            const types = ['vehiculo', 'hogar', 'vida', 'mascotas', 'soat'];
+            const typeCounts = types.map(type => ({
+                type,
+                count: policies.filter(p => p.type === type).length,
+                label: type.charAt(0).toUpperCase() + type.slice(1)
+            }));
+
+            statsContainer.innerHTML = `
+                <div class="col text-center p-3 bg-primary text-white rounded">
+                    <h3 class="mb-1">${policies.length}</h3>
+                    <small>Total</small>
+                </div>
+                ${typeCounts.map(t => `
+                    <div class="col text-center p-3 bg-light rounded">
+                        <h3 class="mb-1">${t.count}</h3>
+                        <small>${t.label}</small>
+                    </div>
+                `).join('')}
+            `;
+        }
+
+        // Render Contacts
+        function renderContacts() {
+            const container = document.getElementById('contactsContainer');
+
+            container.innerHTML = Object.entries(emergencyContacts).map(([type, contacts]) => `
+                <div class="card mb-4">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0 fw-bold">
+                            <img src="${getPolicyIcon(type, true)}" 
+                                 alt="${type}"
+                                 style="width: 28px; height: 28px; margin-right: 10px; vertical-align: middle;">
+                            Seguros de ${type.charAt(0).toUpperCase() + type.slice(1)}
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            ${contacts.map(contact => `
+                                <div class="col-md-6 col-lg-4">
+                                    <div class="card h-100 border">
+                                        <div class="card-body">
+                                            <h6 class="fw-bold mb-3">${contact.name}</h6>
+                                            <div class="d-flex align-items-center gap-2 mb-2 small">
+                                                <i class="bi bi-telephone text-primary"></i>
+                                                <div>
+                                                    <div class="text-muted" style="font-size: 0.75rem;">Atención al Cliente</div>
+                                                    <strong>${contact.phone}</strong>
+                                                </div>
+                                            </div>
+                                            ${contact.emergency ? `
+                                                <div class="alert alert-danger py-2 mb-2">
+                                                    <div class="d-flex align-items-center gap-2 small">
+                                                        <i class="bi bi-exclamation-triangle"></i>
+                                                        <div>
+                                                            <div style="font-size: 0.7rem;">Emergencias 24/7</div>
+                                                            <strong>${contact.emergency}</strong>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            ` : ''}
+                                            ${contact.email ? `
+                                                <div class="d-flex align-items-center gap-2 small text-muted">
+                                                    <i class="bi bi-envelope"></i>
+                                                    <small>${contact.email}</small>
+                                                </div>
+                                            ` : ''}
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Save Alert Days
+        function saveAlertDays() {
+            alertDays = parseInt(document.getElementById('alertDays').value) || 30;
+            document.getElementById('alertDaysDisplay').textContent = alertDays;
+            saveData();
+            renderPolicies();
+            updateStats();
+        }
+
+        // Submit Support
+        function submitSupport() {
+            const name = document.getElementById('supportName').value.trim();
+            const email = document.getElementById('supportEmail').value.trim();
+            const message = document.getElementById('supportMessage').value.trim();
+
+            if (!name || !email || !message) {
+                alert('Por favor completa los campos obligatorios');
+                return;
+            }
+
+            document.getElementById('supportForm').style.display = 'none';
+            document.getElementById('supportSuccess').classList.remove('d-none');
+
+            setTimeout(() => {
+                document.getElementById('supportForm').style.display = 'block';
+                document.getElementById('supportSuccess').classList.add('d-none');
+
+                document.getElementById('supportName').value = '';
+                document.getElementById('supportEmail').value = '';
+                document.getElementById('supportPhone').value = '';
+                document.getElementById('supportMessage').value = '';
+                document.getElementById('supportSubject').value = 'consulta';
+            }, 3000);
+        }
+
+        // Export Data
+        function exportData() {
+            if (policies.length === 0) {
+                alert('No hay pólizas para exportar');
+                return;
+            }
+
+            const exportData = {
+                version: '1.0',
+                exportDate: new Date().toISOString(),
+                alertDays: alertDays,
+                policies: policies
+            };
+
+            const dataStr = JSON.stringify(exportData, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(dataBlob);
+            link.download = `vivo-seguro-backup-${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+
+            alert('¡Datos exportados exitosamente!\nArchivo descargado: ' + link.download);
+        }
+
+        // Import Data
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (!file.name.endsWith('.json')) {
+                alert('Por favor selecciona un archivo JSON válido');
+                return;
+            }
+
+            const reader = new FileReader();
+
+            reader.onload = function (e) {
+                try {
+                    const importedData = JSON.parse(e.target.result);
+
+                    if (!importedData.policies || !Array.isArray(importedData.policies)) {
+                        throw new Error('Formato de archivo inválido');
+                    }
+
+                    const confirmMsg = `Se encontraron ${importedData.policies.length} póliza(s) en el archivo.\n\n` +
+                        `⚠️ ADVERTENCIA: Esto reemplazará todas tus ${policies.length} póliza(s) actuales.\n\n` +
+                        `¿Deseas continuar?`;
+
+                    if (!confirm(confirmMsg)) {
+                        event.target.value = '';
+                        return;
+                    }
+
+                    policies = importedData.policies;
+
+                    if (importedData.alertDays) {
+                        alertDays = importedData.alertDays;
+                        document.getElementById('alertDays').value = alertDays;
+                        document.getElementById('alertDaysDisplay').textContent = alertDays;
+                    }
+
+                    currentPage = 1;
+                    saveData();
+                    renderPolicies();
+                    updateStats();
+                    updateHomeStats();
+                    populateCompanyFilter();
+
+                    alert(`✅ ¡Importación exitosa!\n\nSe importaron ${policies.length} póliza(s).`);
+
+                    const tab = new bootstrap.Tab(document.querySelector('[data-bs-target="#polizas"]'));
+                    tab.show();
+
+                } catch (error) {
+                    alert('❌ Error al importar el archivo:\n\n' + error.message + '\n\nAsegúrate de que sea un archivo de respaldo válido.');
+                    console.error('Import error:', error);
+                }
+
+                event.target.value = '';
+            };
+
+            reader.onerror = function () {
+                alert('❌ Error al leer el archivo');
+                event.target.value = '';
+            };
+
+            reader.readAsText(file);
+        }
+
+        // Check Notification Permission
+        function checkNotificationPermission() {
+            if (!('Notification' in window)) {
+                const status = document.getElementById('browserNotificationStatus');
+                if (status) {
+                    status.style.display = 'block';
+                    status.className = 'alert alert-warning small mb-2';
+                    status.textContent = 'Tu navegador no soporta notificaciones';
+                }
+                return;
+            }
+
+            const status = document.getElementById('browserNotificationStatus');
+            if (!status) return;
+
+            if (Notification.permission === 'granted') {
+                status.style.display = 'block';
+                status.className = 'alert alert-success small mb-2';
+                status.innerHTML = '<i class="bi bi-check-circle me-1"></i>Notificaciones activadas correctamente';
+            } else if (Notification.permission === 'denied') {
+                status.style.display = 'block';
+                status.className = 'alert alert-danger small mb-2';
+                status.innerHTML = '<i class="bi bi-x-circle me-1"></i>Notificaciones bloqueadas. Debes habilitarlas desde la configuración del navegador';
+            }
+        }
+
+        // Toggle Browser Notifications
+        function toggleBrowserNotifications() {
+            const checkbox = document.getElementById('notifyBrowser');
+
+            if (!('Notification' in window)) {
+                alert('Tu navegador no soporta notificaciones');
+                checkbox.checked = false;
+                return;
+            }
+
+            if (checkbox.checked) {
+                if (Notification.permission === 'granted') {
+                    notificationsEnabled = true;
+                    localStorage.setItem('vivoSeguroNotificationsEnabled', 'true');
+                    checkNotificationPermission();
+                } else if (Notification.permission !== 'denied') {
+                    Notification.requestPermission().then(permission => {
+                        if (permission === 'granted') {
+                            notificationsEnabled = true;
+                            localStorage.setItem('vivoSeguroNotificationsEnabled', 'true');
+                            checkNotificationPermission();
+                            alert('✅ ¡Notificaciones activadas! Recibirás alertas sobre tus pólizas.');
+                        } else {
+                            checkbox.checked = false;
+                            notificationsEnabled = false;
+                            checkNotificationPermission();
+                        }
+                    });
+                } else {
+                    checkbox.checked = false;
+                    alert('Las notificaciones están bloqueadas. Por favor, habilítalas desde la configuración de tu navegador.');
+                    checkNotificationPermission();
+                }
+            } else {
+                notificationsEnabled = false;
+                localStorage.setItem('vivoSeguroNotificationsEnabled', 'false');
+                checkNotificationPermission();
+            }
+        }
+
+        // Test Notification
+        function testNotification() {
+            if (!('Notification' in window)) {
+                alert('Tu navegador no soporta notificaciones');
+                return;
+            }
+
+            if (Notification.permission !== 'granted') {
+                alert('Primero debes activar las notificaciones del navegador');
+                return;
+            }
+
+            new Notification('🛡️ Vivo Seguro - Prueba', {
+                body: 'Las notificaciones están funcionando correctamente. Recibirás alertas cuando tus pólizas estén próximas a vencer.',
+                icon: 'https://cdn-icons-png.flaticon.com/512/3032/3032220.png',
+                badge: 'https://cdn-icons-png.flaticon.com/512/3032/3032220.png',
+                tag: 'vivo-seguro-test'
+            });
+        }
+
+        // Check Policies Now
+        function checkPoliciesNow() {
+            if (policies.length === 0) {
+                alert('No tienes pólizas registradas para verificar');
+                return;
+            }
+
+            const expiredPolicies = policies.filter(p => calculateDaysToExpiry(p.expiryDate) < 0);
+            const expiringPolicies = policies.filter(p => {
+                const days = calculateDaysToExpiry(p.expiryDate);
+                return days >= 0 && days <= alertDays;
+            });
+
+            updateLastCheckTime();
+
+            if (notificationsEnabled && Notification.permission === 'granted') {
+                if (expiredPolicies.length > 0) {
+                    new Notification('⚠️ Pólizas Vencidas', {
+                        body: `Tienes ${expiredPolicies.length} póliza(s) vencida(s). Es urgente renovarlas.`,
+                        icon: 'https://cdn-icons-png.flaticon.com/512/3032/3032220.png',
+                        requireInteraction: true
+                    });
+                }
+
+                if (expiringPolicies.length > 0) {
+                    new Notification('📅 Pólizas por Vencer', {
+                        body: `Tienes ${expiringPolicies.length} póliza(s) próxima(s) a vencer en los próximos ${alertDays} días.`,
+                        icon: 'https://cdn-icons-png.flaticon.com/512/3032/3032220.png'
+                    });
+                }
+            }
+
+            let message = '✅ Verificación completada\n\n';
+            message += `📊 Total de pólizas: ${policies.length}\n`;
+            if (expiredPolicies.length > 0) {
+                message += `🔴 Vencidas: ${expiredPolicies.length}\n`;
+            }
+            if (expiringPolicies.length > 0) {
+                message += `🟡 Por vencer: ${expiringPolicies.length}\n`;
+            }
+            if (expiredPolicies.length === 0 && expiringPolicies.length === 0) {
+                message += '\n✅ Todas tus pólizas están vigentes';
+            }
+
+            alert(message);
+
+            if (expiredPolicies.length > 0 || expiringPolicies.length > 0) {
+                const tab = new bootstrap.Tab(document.querySelector('[data-bs-target="#polizas"]'));
+                tab.show();
+            }
+        }
+
+        // Toggle Auto Check
+        function toggleAutoCheck() {
+            autoCheckEnabled = document.getElementById('autoCheck').checked;
+            localStorage.setItem('vivoSeguroAutoCheckEnabled', autoCheckEnabled.toString());
+        }
+
+        // Update Last Check Time
+        function updateLastCheckTime() {
+            const now = new Date();
+            const timeStr = now.toLocaleString('es-CO', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+            });
+            localStorage.setItem('vivoSeguroLastCheck', now.toISOString());
+
+            const lastCheckElement = document.getElementById('lastCheck');
+            if (lastCheckElement) {
+                lastCheckElement.textContent = timeStr;
+            }
+        }
+
+        // Load Last Check Time from localStorage
+        function loadLastCheckTime() {
+            const lastCheck = localStorage.getItem('vivoSeguroLastCheck');
+            const lastCheckElement = document.getElementById('lastCheck');
+
+            if (lastCheckElement) {
+                if (lastCheck) {
+                    const date = new Date(lastCheck);
+                    const timeStr = date.toLocaleString('es-CO', {
+                        dateStyle: 'short',
+                        timeStyle: 'short'
+                    });
+                    lastCheckElement.textContent = timeStr;
+                } else {
+                    lastCheckElement.textContent = 'Nunca';
+                }
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+
+    <script>
+        document.addEventListener('click', function (e) {
+            const trigger = e.target.closest('[data-go-contacts]');
+            if (!trigger) return;
+
+            const tabs = Array.from(document.querySelectorAll('[data-bs-toggle="tab"], .nav-link[role="tab"]'));
+            let tabButton = tabs.find(btn => {
+                const t = (btn.textContent || '').toLowerCase();
+                return t.includes('contactos') && t.includes('beneficio');
+            });
+
+            if (!tabButton) {
+                tabButton = tabs.find(btn => {
+                    const target = (btn.getAttribute('data-bs-target') || btn.getAttribute('href') || '').toLowerCase();
+                    return target.includes('contact');
+                });
+            }
+
+            if (tabButton && window.bootstrap && bootstrap.Tab) {
+                new bootstrap.Tab(tabButton).show();
+                setTimeout(() => {
+                    const target = tabButton.getAttribute('data-bs-target') || tabButton.getAttribute('href');
+                    if (target) {
+                        const el = document.querySelector(target);
+                        el && el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }, 100);
+            }
+        }, { capture: true });
+    </script>
+
+</body>
+
+</html>
